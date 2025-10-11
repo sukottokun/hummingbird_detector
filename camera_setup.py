@@ -30,7 +30,7 @@ def setup_camera():
         f"nvarguscamerasrc sensor-id=0 ! "
         f"video/x-raw(memory:NVMM), width={CAMERA_WIDTH}, height={CAMERA_HEIGHT}, "
         f"format=NV12, framerate={FPS}/1 ! "
-        f"nvvidconv ! video/x-raw, format=BGRx ! "
+        f"nvvidconv flip-method=2 ! video/x-raw, format=BGRx ! "
         f"videoconvert ! video/x-raw, format=BGR ! appsink"
     )
 
@@ -51,10 +51,9 @@ def main():
         return
 
     print("\n" + "="*50)
-    print("LESSON 1: CAMERA TEST")
+    print("CAMERA TEST")
     print("="*50)
     print("The camera will capture 10 frames and save them.")
-    print("Check the 'camera_test' folder to see your images!")
     print("="*50 + "\n")
 
     # Capture 10 test frames
